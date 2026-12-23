@@ -29,7 +29,8 @@ jobs:
       - run: npm test
       - run: npm run build
 
-      # Enables Pages (GitHub Actions source) on first run if needed.
+      # Requires Pages enabled once in Settings > Pages > Source: GitHub Actions
+      # (GITHUB_TOKEN cannot create the Pages site on first run).
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

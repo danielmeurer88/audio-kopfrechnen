@@ -1,5 +1,8 @@
 export type Language = 'de' | 'en' | 'es'
 
+/** Training difficulty; 1 restricts values to 50-cent steps, 2 to 10-cent steps, 3 to 5-cent steps, 4 has no restriction. */
+export type Difficulty = '1' | '2' | '3' | '4'
+
 export type OperationType = 'addition' | 'subtraction' | 'multiplication' | 'division'
 
 export interface Task {

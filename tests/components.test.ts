@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import LanguageSwitcher from '../src/components/LanguageSwitcher.vue'
+import DifficultySelector from '../src/components/DifficultySelector.vue'
 import PlaybackControls from '../src/components/PlaybackControls.vue'
 import AnswerForm from '../src/components/AnswerForm.vue'
 import { STRINGS } from '../src/lib/i18n'
@@ -101,12 +102,35 @@ describe('AnswerForm', () => {
     expect(wrapper.emitted('next')).toHaveLength(1)
   })
 
-  it('shows the red skip button when wrong and emits skip', async () => {
+  it('shows the red recheck button when wrong and emits recheck', async () => {
     const wrapper = mount(AnswerForm, { props: { ...base, phase: 'wrong' as const } })
     const button = wrapper.find('button.result')
-    expect(button.text()).toContain('Go ahead anyway')
+    expect(button.text()).toContain('Check again')
     await button.trigger('click')
-    expect(wrapper.emitted('skip')).toHaveLength(1)
+    expect(wrapper.emitted('recheck')).toHaveLength(1)
+  })
+
+  it('renders no skip button in the wrong actions and one always-visible skip button in row 1', async () => {
+    const wrapper = mount(AnswerForm, { props: { ...base, phase: 'wrong' as const } })
+    expect(wrapper.find('button.skip').exists()).toBe(false)
+    const row1 = mount(PlaybackControls, {
+      props: {
+        isPlaying: false,
+        isPaused: false,
+        supported: true,
+        speed: 1,
+        voices: [],
+        selectedVoice: '',
+        voiceAvailable: true,
+        voicesLoaded: true,
+        strings: STRINGS.de,
+      },
+    })
+    const skipButton = row1.find('button.skip')
+    expect(skipButton.exists()).toBe(true)
+    expect((skipButton.element as HTMLButtonElement).disabled).toBe(false)
+    await skipButton.trigger('click')
+    expect(row1.emitted('skip')).toHaveLength(1)
   })
 
   it('caps the cents input at two digits', async () => {
@@ -116,5 +140,29 @@ describe('AnswerForm', () => {
     expect(centInput.attributes('pattern')).toBe('[0-9]{0,2}')
     await centInput.setValue('123')
     expect(wrapper.emitted('update:cent')?.at(-1)).toEqual(['12'])
+  })
+})
+
+describe('DifficultySelector', () => {
+  it('marks the active level and emits on change', async () => {
+    const wrapper = mount(DifficultySelector, {
+      props: { difficulty: '2', strings: STRINGS.de },
+    })
+    const select = wrapper.find('select')
+    expect(select.element.value).toBe('2')
+    expect(wrapper.find('label').text()).toBe('Schwierigkeit')
+    await select.setValue('3')
+    expect(wrapper.emitted('select')).toEqual([['3']])
+  })
+
+  it('renders every level label for each language', () => {
+    for (const lang of ['de', 'en', 'es'] as const) {
+      const wrapper = mount(DifficultySelector, {
+        props: { difficulty: '1', strings: STRINGS[lang] },
+      })
+      const text = wrapper.find('select').text()
+      expect(text).toContain(lang === 'de' ? 'Level 1' : lang === 'en' ? 'Level 1' : 'Nivel 1')
+      expect(text).toContain(lang === 'es' ? 'Sin restricción' : lang === 'en' ? 'No restrictions' : 'Keine Beschränkung')
+    }
   })
 })

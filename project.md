@@ -25,6 +25,7 @@ With every new task, everyday equation is generated.
 (multiplication affects only by 2, 3, 4, 5, 10, use words instead of numbers like "double of" instead of 2 or "ten times" instead of 10)
 (division only by 2, 4, use words instead of numbers like "half of" instead of 2 or "quarter of" instead of 4)
 3. Language: German, English, Spanish - Language selector in the upper right corner - flag buttons for every language.
+4. Difficulty: Level 1 restricts every value to multiples of 50 cents, level 2 to multiples of 5 cents, level 3 has no restriction. Selector in the header, persisted with language and speech rate.
 
 Example of everyday equation:
 1. Language: German, Type: Addition, Starting value: 3,50 €, Affecting value: 4,40 € - Result: 7,90 € -> "Addiere 4 Euro und 40 Cents zu 3 Euro und 50 Cents!"

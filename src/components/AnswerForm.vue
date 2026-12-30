@@ -18,7 +18,7 @@ const emit = defineEmits<{
   'update:cent': [value: string]
   submit: []
   next: []
-  skip: []
+  recheck: []
 }>()
 
 const euroInput = ref<HTMLInputElement | null>(null)
@@ -91,6 +91,7 @@ defineExpose({ focusEuro, focusCent, focusResult })
           enterkeyhint="done"
           autocomplete="off"
           :value="props.cent"
+          placeholder="00"
           :aria-invalid="props.centInvalid"
           :aria-describedby="props.centInvalid ? 'cent-error' : undefined"
           @input="onInput($event, 'cent')"
@@ -118,14 +119,13 @@ defineExpose({ focusEuro, focusCent, focusResult })
         ref="resultButton"
         type="button"
         class="result wrong"
-        @click="emit('skip')"
+        @click="emit('recheck')"
       >
-        <span aria-hidden="true">→</span> {{ strings.goAheadAnyway }}
+        <span aria-hidden="true">→</span> {{ strings.recheck }}
       </button>
     </div>
   </form>
 </template>
-
 <style scoped>
 .answer-row {
   display: flex;
@@ -221,6 +221,12 @@ defineExpose({ focusEuro, focusCent, focusResult })
   border: 1px solid #7a1f1a;
   background: linear-gradient(135deg, #d64541, #b3261e);
   color: #fff;
+}
+
+.skip {
+  border: 1px solid var(--border, #c9cdd6);
+  background: var(--surface, #fff);
+  color: var(--ink);
 }
 
 .error {

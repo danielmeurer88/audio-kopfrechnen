@@ -39,8 +39,9 @@ export function parseAnswer(euroRaw: string, centRaw: string): ParseAnswerResult
   const euro = euroRaw.trim()
   const cent = centRaw.trim()
   if (!/^\d+$/.test(euro)) return { ok: false, error: 'euro' }
-  if (!/^\d+$/.test(cent)) return { ok: false, error: 'cent' }
-  const centValue = Number(cent)
+  if (cent !== '' && !/^\d+$/.test(cent)) return { ok: false, error: 'cent' }
+  // An empty cents field submits as 00 (0 cents), e.g. 5 € -> 5,00 €.
+  const centValue = cent === '' ? 0 : Number(cent)
   if (centValue > 99) return { ok: false, error: 'cent' }
   return { ok: true, cents: combine(Number(euro), centValue) }
 }

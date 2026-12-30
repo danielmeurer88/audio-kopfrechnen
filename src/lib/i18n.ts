@@ -12,7 +12,8 @@ export interface UiStrings {
   centLabel: string
   submit: string
   nextTask: string
-  goAheadAnyway: string
+  skipTask: string
+  recheck: string
   correct: string
   wrong: string
   invalidEuro: string
@@ -34,6 +35,11 @@ export interface UiStrings {
   nextHint: string
   skipHint: string
   moreInfoLabel: string
+  difficultyLabel: string
+  difficulty1: string
+  difficulty2: string
+  difficulty3: string
+  difficulty4: string
 }
 
 export const STRINGS: Record<Language, UiStrings> = {
@@ -49,7 +55,8 @@ export const STRINGS: Record<Language, UiStrings> = {
     centLabel: 'Cent',
     submit: 'Prüfen',
     nextTask: 'Nächste Aufgabe',
-    goAheadAnyway: 'Trotzdem weiter',
+    skipTask: 'Aufgabe überspringen',
+    recheck: 'Nocheinmal prüfen',
     correct: 'Richtig! Gut gemacht.',
     wrong: 'Nicht ganz richtig. Bitte versuche es noch einmal.',
     invalidEuro: 'Bitte eine gültige Euro-Angabe eingeben.',
@@ -72,6 +79,11 @@ export const STRINGS: Record<Language, UiStrings> = {
     nextHint: 'Wechselt zur nächsten Aufgabe.',
     skipHint: 'Überspringt die Aufgabe und geht weiter.',
     moreInfoLabel: 'Weitere Informationen',
+    difficultyLabel: 'Schwierigkeit',
+    difficulty1: 'Level 1 · Beträge in 50-Cent-Schritten',
+    difficulty2: 'Level 2 · Beträge in 10-Cent-Schritten',
+    difficulty3: 'Level 3 · Beträge in 5-Cent-Schritten',
+    difficulty4: 'Level 4 · Keine Beschränkung',
   },
   en: {
     heading: 'Audio Mental Arithmetic',
@@ -85,7 +97,8 @@ export const STRINGS: Record<Language, UiStrings> = {
     centLabel: 'Cents',
     submit: 'Check',
     nextTask: 'Next task',
-    goAheadAnyway: 'Go ahead anyway',
+    skipTask: 'Skip task',
+    recheck: 'Check again',
     correct: 'Correct! Well done.',
     wrong: 'Not quite right. Please try again.',
     invalidEuro: 'Please enter a valid euro amount.',
@@ -108,6 +121,11 @@ export const STRINGS: Record<Language, UiStrings> = {
     nextHint: 'Go to the next task.',
     skipHint: 'Skip this task and move on.',
     moreInfoLabel: 'More information',
+    difficultyLabel: 'Difficulty',
+    difficulty1: 'Level 1 · 50-cent steps',
+    difficulty2: 'Level 2 · 10-cent steps',
+    difficulty3: 'Level 3 · 5-cent steps',
+    difficulty4: 'Level 4 · No restrictions',
   },
   es: {
     heading: 'Cálculo mental con audio',
@@ -121,7 +139,8 @@ export const STRINGS: Record<Language, UiStrings> = {
     centLabel: 'Céntimos',
     submit: 'Comprobar',
     nextTask: 'Siguiente ejercicio',
-    goAheadAnyway: 'Seguir igualmente',
+    skipTask: 'Saltarse este ejercicio',
+    recheck: 'Comprobar otra vez',
     correct: '¡Correcto! Muy bien.',
     wrong: 'No exactamente. Inténtalo de nuevo.',
     invalidEuro: 'Introduce una cantidad de euros válida.',
@@ -144,6 +163,11 @@ export const STRINGS: Record<Language, UiStrings> = {
     nextHint: 'Ir al siguiente ejercicio.',
     skipHint: 'Saltar este ejercicio y seguir.',
     moreInfoLabel: 'Más información',
+    difficultyLabel: 'Dificultad',
+    difficulty1: 'Nivel 1 · 50-Cent-Schritten',
+    difficulty2: 'Nivel 2 · 10-Cent-Schritten',
+    difficulty3: 'Nivel 3 · 5-Cent-Schritten',
+    difficulty4: 'Nivel 4 · Sin restricción',
   },
 }
 

@@ -21,9 +21,13 @@ describe('money helpers', () => {
     expect(parseAnswer(' 7 ', '05')).toEqual({ ok: true, cents: 705 })
   })
 
+  it('defaults an empty cent field to 00', () => {
+    expect(parseAnswer('3', '')).toEqual({ ok: true, cents: 300 })
+    expect(parseAnswer('3', ' ')).toEqual({ ok: true, cents: 300 })
+  })
+
   it('rejects empty, decimal, negative and out-of-range answers', () => {
     expect(parseAnswer('', '50')).toEqual({ ok: false, error: 'euro' })
-    expect(parseAnswer('3', '')).toEqual({ ok: false, error: 'cent' })
     expect(parseAnswer('3.5', '50')).toEqual({ ok: false, error: 'euro' })
     expect(parseAnswer('3', '100')).toEqual({ ok: false, error: 'cent' })
     expect(parseAnswer('-3', '50')).toEqual({ ok: false, error: 'euro' })

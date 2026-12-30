@@ -135,13 +135,13 @@ German examples in `project.md` use the same pattern (e.g. *Vierfache*, *Hälfte
 │                                                 │
 │  <h1> Audio-Kopfrechnen </h1>                   │
 │                                                 │
-│  ROW 1  [ ▶ Play ] [ ↺ Reset ]  Tempo: [select]│
+│  ROW 1  [ ▶ Play ] [ ↺ Reset ]  Tempo: [select]  [Skip task]│
 │  ROW 2  [ 👁 Show / Hide task text ]             │
 │         (hidden) <p> Addiere … </p>             │
 │  ROW 3  [ Euro ] , [ Cent ] €                   │
 │  ROW 4  [ Submit ]                              │
 │         ↳ correct: [ ✓ Next task ]  (green)     │
-│         ↳ wrong:   [ → Go ahead anyway ] (red)  │
+│         ↳ wrong:   [ → Nocheinmal prüfen ] (red)  │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -196,6 +196,7 @@ Audio-Kopfrechnen/
 │   │   └── useSpeech.ts         ← reactive isPlaying/isPaused + actions
 │   └── components/
 │       ├── LanguageSwitcher.vue ← flag buttons, aria-pressed group
+│       ├── DifficultySelector.vue ← difficulty select, levels 1–3
 │       ├── PlaybackControls.vue ← Row 1: play/pause, reset, speed select
 │       ├── TaskTextToggle.vue   ← Row 2: toggle + hidden text block
 │       └── AnswerForm.vue       ← Row 3 + Row 4: inputs, submit, result buttons
@@ -245,7 +246,7 @@ Audio-Kopfrechnen/
 ### Step 3 — i18n for UI chrome
 
 - [ ] `lib/i18n.ts`: dictionary for all UI strings (heading, Play/Pause, Reset, speed
-      label, show/hide text, Euro/Cent labels, Submit, Next task, Go ahead anyway,
+      label, show/hide text, Euro/Cent labels, Submit, Next task, Nocheinmal prüfen,
       correct/wrong announcements, unsupported-speech note) in de/en/es.
 - [ ] A single reactive `language` ref in `App.vue` (default `de`), persisted per D10.
 - **Acceptance:** switching language updates every visible string + `<html lang>`
@@ -357,7 +358,7 @@ isPlaying / isPaused (from useSpeech)
 - [ ] All 8 steps complete; `npm run build` and full test suite pass.
 - [ ] A task can be heard, answered, corrected, skipped and replaced entirely by
       keyboard, in all three languages.
-- [ ] Speech pause/resume, speed select, reset and text toggle all work as specified.
+- [ ] Speech pause/resume, speed select, difficulty selector, reset and text toggle all work as specified.
 - [ ] Accessibility audit (axe + keyboard + one screen reader) passes.
 - [ ] Open questions Q1–Q6 answered and reflected in the code (or defaults kept and
       noted as such).

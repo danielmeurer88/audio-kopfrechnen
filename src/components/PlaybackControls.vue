@@ -20,6 +20,7 @@ const emit = defineEmits<{
   reset: []
   'update:speed': [speed: number]
   'update:voice': [voiceName: string]
+  skip: []
 }>()
 
 const speedId = useId()
@@ -94,6 +95,14 @@ function onVoiceChange(event: Event): void {
       </select>
     </span>
 
+    <button
+      type="button"
+      class="skip"
+      @click="emit('skip')"
+    >
+      {{ strings.skipTask }}
+    </button>
+
     <p v-if="!supported" class="speech-note callout" role="note">{{ strings.speechUnsupported }}</p>
     <p v-else-if="voicesLoaded && !voiceAvailable" class="voice-warning callout" role="note">
       {{ strings.noVoiceWarning }}
@@ -135,6 +144,12 @@ function onVoiceChange(event: Event): void {
 .playback-controls button.secondary {
   border: 1px solid var(--border, #c9cdd6);
   background: var(--surface-raised, #f8fafc);
+  color: var(--ink);
+}
+
+.playback-controls button.skip {
+  border: 1px solid var(--border, #c9cdd6);
+  background: var(--surface, #fff);
   color: var(--ink);
 }
 

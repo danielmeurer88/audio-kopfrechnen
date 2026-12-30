@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import type { AnswerPhase, Language, Task } from './types'
+import type { AnswerPhase, Difficulty, Language, Task } from './types'
 import { generateTask } from './lib/task'
 import { renderSentence } from './lib/sentences'
 import { parseAnswer } from './lib/money'
@@ -10,6 +10,7 @@ import LanguageSwitcher from './components/LanguageSwitcher.vue'
 import PlaybackControls from './components/PlaybackControls.vue'
 import TaskTextToggle from './components/TaskTextToggle.vue'
 import AnswerForm from './components/AnswerForm.vue'
+import DifficultySelector from './components/DifficultySelector.vue'
 import type { ComponentPublicInstance } from 'vue'
 
 interface AnswerFormExposed {
@@ -21,6 +22,7 @@ interface AnswerFormExposed {
 const STORAGE_LANGUAGE_KEY = 'audio-kopfrechnen:language'
 const STORAGE_RATE_KEY = 'audio-kopfrechnen:rate'
 const STORAGE_VOICES_KEY = 'audio-kopfrechnen:voices'
+const STORAGE_DIFFICULTY_KEY = 'audio-kopfrechnen:difficulty'
 
 function readStored<T>(key: string, fallback: T): T {
   try {
@@ -34,7 +36,9 @@ function readStored<T>(key: string, fallback: T): T {
 const storedLanguage = readStored<Language>(STORAGE_LANGUAGE_KEY, 'de')
 const language = ref<Language>(['de', 'en', 'es'].includes(storedLanguage) ? storedLanguage : 'de')
 const rate = ref<number>(readStored<number>(STORAGE_RATE_KEY, 1) || 1)
-const task = ref<Task>(generateTask())
+const storedDifficulty = readStored<Difficulty>(STORAGE_DIFFICULTY_KEY, '4')
+const difficulty = ref<Difficulty>(['1', '2', '3', '4'].includes(storedDifficulty) ? storedDifficulty : '4')
+const task = ref<Task>(generateTask(Math.random, difficulty.value))
 const showText = ref(false)
 const euroRaw = ref('')
 const centRaw = ref('')
@@ -84,6 +88,14 @@ watch(language, (value) => {
 watch(rate, (value) => {
   try {
     window.localStorage.setItem(STORAGE_RATE_KEY, JSON.stringify(value))
+  } catch {
+    // Persistence is best-effort.
+  }
+})
+
+watch(difficulty, (value) => {
+  try {
+    window.localStorage.setItem(STORAGE_DIFFICULTY_KEY, JSON.stringify(value))
   } catch {
     // Persistence is best-effort.
   }
@@ -143,9 +155,18 @@ function onSubmit(): void {
   }
 }
 
-function newTask(): void {
+function selectDifficulty(next: Difficulty): void {
+  if (next === difficulty.value) return
   speech.stop()
-  task.value = generateTask()
+  difficulty.value = next
+  // The task is regenerated under the new difficulty immediately.
+  newTask(next)
+}
+
+function newTask(difficultyOverride?: Difficulty): void {
+  speech.stop()
+  const activeDifficulty = difficultyOverride ?? difficulty.value
+  task.value = generateTask(undefined, activeDifficulty)
   euroRaw.value = ''
   centRaw.value = ''
   euroInvalid.value = false
@@ -160,7 +181,10 @@ function newTask(): void {
   <div class="app">
     <header class="card">
       <h1>{{ strings.heading }}</h1>
-      <LanguageSwitcher :language="language" :strings="strings" @select="selectLanguage" />
+      <div class="header-tools">
+        <LanguageSwitcher :language="language" :strings="strings" @select="selectLanguage" />
+        <DifficultySelector :difficulty="difficulty" :strings="strings" @select="selectDifficulty" />
+      </div>
     </header>
     <main>
       <section class="card">
@@ -178,6 +202,7 @@ function newTask(): void {
           @reset="onReset"
           @update:speed="onSpeedChange"
           @update:voice="selectedVoice = $event"
+          @skip="newTask"
         />
       </section>
       <section class="card">
@@ -200,7 +225,7 @@ function newTask(): void {
           :cent-invalid="centInvalid"
           @submit="onSubmit"
           @next="newTask"
-          @skip="newTask"
+          @recheck="onSubmit"
         />
       </section>
       <p aria-live="polite" class="visually-hidden">{{ feedback }}</p>
@@ -296,6 +321,13 @@ header h1 {
   font-size: clamp(1.7rem, 4vw, 2.4rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
 }
 
 main {
